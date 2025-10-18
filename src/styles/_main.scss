@@ -1,0 +1,558 @@
+//=======Свойства кнопок=======
+
+.transparant, .white{
+    @include padding(10, 30, 10, 30);
+    border: adaptive(1) solid $black;
+    width: fit-content;
+
+    font-family: Rubik, sans-serif;
+
+    transition: all 0.35s ease-in-out;
+
+    p{
+        width: fit-content;
+    }
+
+    &:hover{
+        color: $white;
+        background: $black;
+    }
+}
+
+.transparant{
+    background: rgba(0,0,0,0);
+    color: $black;
+    @include fontSize(26);
+}
+
+.white{
+    background: $white;
+    color: $black;
+    @include fontSize(24);
+}
+
+.colored{
+    .transparant{
+        color: $white;
+        border: adaptive(1) solid $white;
+    }
+}
+
+//===========Свойства цвета шрифтов=========
+
+// Цветной фон и тп
+.colored{
+    color: $white;
+}
+
+.gray{
+    color: $gray;
+}
+
+
+.try{
+    text-transform: uppercase;
+    font-family: 'TRY Grtsk Giga', sans-serif;
+    font-weight: 700;
+    @include fontSize(15);
+}
+
+
+//=========Переключатели==============
+
+.preview:has(#img1_radio:checked) #img1,
+.preview:has(#img2_radio:checked) #img2,
+.preview:has(#img3_radio:checked) #img3,
+.preview:has(#img4_radio:checked) #img4,
+.preview:has(#img5_radio:checked) #img5{
+    opacity: 1;
+}
+
+.preview:has(#img1_radio:checked) #img5_label,
+.preview:has(#img2_radio:checked) #img1_label,
+.preview:has(#img3_radio:checked) #img2_label,
+.preview:has(#img4_radio:checked) #img3_label,
+.preview:has(#img5_radio:checked) #img4_label{
+    background-image: url(../images/icons/left_arrow.svg);
+    background-size: cover;
+    @include width(40);
+    @include height(40);
+    position:absolute;
+    @include left(40);
+    top:40%;
+}
+
+.preview:has(#img1_radio:checked) #img2_label,
+.preview:has(#img2_radio:checked) #img3_label,
+.preview:has(#img3_radio:checked) #img4_label,
+.preview:has(#img4_radio:checked) #img5_label,
+.preview:has(#img5_radio:checked) #img1_label{
+    background-image: url(../images/icons/right_arrow.svg);
+    background-size: cover;
+    @include width(40);
+    @include height(40);
+    position:absolute;
+    @include right(40);
+    top:40%;
+}
+
+
+//=======Свойства отдельной страницы======
+
+.preview{
+    @include height(802);
+    background-color: $black;
+    position: relative;
+
+    .content{
+
+        >*{
+            z-index: 1;
+        }
+        
+        height: 100%;
+        @include paddingBottom(60);
+
+
+        &__wrap{
+            @include flexbox();
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            position: relative;
+        }
+
+        &__main{
+            @include flexbox();
+            flex-direction: column;
+            @include gap(50);
+        }
+
+        &__naming{
+            font-family: Rubik, sans-serif;
+            @include fontSize(32);
+
+
+            @include flexbox();
+            flex-direction: column;
+            @include gap(14);
+
+
+            h1{
+                @include fontSize(64);
+                font-weight: 500;
+            }
+        }
+
+        
+
+        .radio-layer{
+            align-self: center;
+            position: absolute;
+            bottom: 0;
+        }
+
+        .img_radio{
+            outline: none;
+        }
+    }
+
+    .radio-layer{
+
+        .img_radio{
+            appearance: none;
+            -webkit-appearance: none;
+            @include width(8);
+            @include height(8);
+            background-color: $gray;
+            border-radius: adaptive(30);
+            transition: all 0.25s ease-in-out;
+
+            &:checked{
+                @include width(80);
+                background-color: $white;
+            }
+        }
+    }
+
+    &__backgrounds{
+        >li{
+            opacity: 0;
+            width: 100%;
+            @include height(910);
+            position: absolute;
+            bottom: 0;
+            
+            transition: all 0.35s ease-in-out;
+
+            >img{
+                filter: brightness(60%);
+                margin-bottom: 15%;
+            }
+
+            
+        }
+    }
+
+    
+}
+
+.img_container{
+    @include flexbox();
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    >img{
+        width: 100%;
+        object-fit: cover;
+    }
+}
+
+.split{
+    @include height(990);
+    @include flexbox();
+    width: 100%;
+
+    h2{
+        @include fontSize(60);
+    }
+
+
+
+    &__object{
+        width: 50%;
+        background-size: cover;
+
+        @include flexbox();
+        align-items: flex-end;
+
+        &#shoes{
+            background-image: url("../images/backgrounds/SH.jpg");
+        }
+
+        &#clothes{
+            background-image: url("../images/backgrounds/CL.jpg");
+        }
+
+        .content{
+            @include paddingBottom(110);
+        }
+    }
+
+}
+
+.comming{
+
+    .content{
+        @include paddingTop(150);
+        @include paddingBottom(150);
+    }
+
+    
+    
+}
+
+.loyality{
+
+    background-image: url(../images/backgrounds/loyality.jpg);
+    background-size: cover;
+
+
+    .content{
+        @include paddingTop(95);
+        @include paddingBottom(95);
+        @include gap(80);
+
+        &__naming{
+            @include width(945);
+            @include flexbox();
+            @include gap(34);
+            flex-direction: column;
+
+
+            p{
+                @include fontSize(24);
+                width: 50%;
+            }
+        }
+    }
+}
+
+.order{
+    .content{
+        @include paddingTop(205);
+        @include paddingBottom(205);
+        flex-direction: row;
+        padding-left: 0;
+        align-items: center;
+
+        img{
+            @include height(990);
+            @include width(850);
+            @include right(140);
+        }
+
+        &__right{
+            @include width(835);
+            @include flexbox();
+            @include gap(48);
+            flex-direction: column;
+        }
+
+        &__naming{
+            @include flexbox();
+            flex-direction: column;
+            @include gap(34);
+
+            p{
+                @include fontSize(26);
+            }
+        }
+    }
+}
+
+.season{
+
+    &__naming{
+        background-image: url(../images/backgrounds/season_naming.jpg);
+        background-size: cover;
+
+
+        @include height(590);
+        @include flexbox();
+        align-items: flex-end;
+        .content{
+            @include paddingTop(60);
+            @include paddingBottom(60);
+            
+        }
+    }
+
+
+}
+
+.contacts{
+    .content{
+        @include paddingTop(200);
+        @include paddingBottom(200);
+        flex-direction: row;
+
+        justify-content: space-between;
+    }
+
+    &__info{
+        @include flexbox();
+        flex-direction: column;
+        @include gap(40);
+
+        h2{
+            text-transform: none;
+        }
+
+        &__data{
+            @include paddingTop(18);
+            @include paddingBottom(18);
+            @include height(180);
+            @include flexbox();
+            @include gap(30);
+            flex-direction: column;
+
+            font-family: Rubik, sans-serif;
+            @include fontSize(24);
+
+            a{
+                @include flexbox();
+                @include gap(14);
+            }
+
+            &__icon{
+                @include width(30);
+                @include height(30);
+                @include flexbox();
+                align-items: center;
+                justify-content: center;
+            }
+
+        }
+    }
+
+    &__map{
+        @include width(1076);
+        @include height(508);
+    }
+}
+
+footer{
+    border-top: adaptive(1) solid rgba(0,0,0,0.5);
+    font-family: Montserrat, sans-serif;
+    @include fontSize(24);
+
+
+    .content{
+        @include paddingTop(36);
+        @include paddingBottom(36);
+        flex-direction: row;
+        justify-content: space-between;
+
+        >*{
+            @include flexbox();
+            flex-direction: column;
+        }
+    }
+
+    .links{
+        @include flexbox();
+        flex-direction: column;
+        @include gap(40);
+        @include width(182);
+
+        img{
+            @include width(148);
+            @include height(50);
+        }
+
+        &__info{
+            @include flexbox();
+            @include gap(36);
+            flex-direction: column;
+
+            &__messengers{
+                @include flexbox();
+                @include gap(18);
+            }
+        }
+    }
+
+    .navigation{
+        @include flexbox();
+        flex-direction: column;
+        @include gap(36);
+
+        ul{
+            @include flexbox();
+            flex-direction: column;
+            @include gap(18);
+        }
+
+        h2{
+            @include fontSize(32);
+            font-weight: 500;
+        }
+    }
+
+    .policy{
+        align-self: center;
+        @include flexbox();
+        flex-direction: column;
+        @include gap(18);
+
+        @include fontSize(16);
+        font-weight: 500;
+        color: rgba(0,0,0,0.6);
+    }
+
+    .contact{
+        align-self: center;
+        @include flexbox();
+        flex-direction: column;
+        @include gap(18);
+    }
+}
+
+
+//============Карточка продукта=============
+.product{
+    @include flexbox();
+    @include paddingTop(60);
+    @include paddingBottom(60);
+    justify-content: space-between;
+
+    +button{
+        align-self: center;
+    }
+
+    &__card{
+        article{
+            position: relative;
+            @include flexbox();
+            flex-direction: column;
+            align-items: center;
+
+            @include width(380);
+            @include height(480);
+
+            line-height: 120%;
+        }
+
+        h3{
+            @include fontSize(25);
+            font-weight: 500;
+        }
+
+        &__personal{
+            @include height(67);
+            width: 100%;
+            @include flexbox();
+            flex-direction: row-reverse;
+
+            >*{
+                @include flexbox();
+                @include width(60);
+                @include height(60);
+                align-items: center;
+                justify-content: center;
+
+            }
+
+            svg{
+                @include height(29);
+                @include width(29);
+                stroke: $black;
+            }
+        }
+
+        &__images{
+            @include height(239);
+            width: 100%;
+        }
+
+        &__naming{
+            @include flexbox();
+            @include gap(8);
+            flex-direction: column;
+            align-items: center;
+
+            p{
+                @include fontSize(20);
+            }
+        }
+
+        &__price{
+            @include marginTop(30);
+            @include fontSize(24);
+            font-weight: 500;
+        }
+
+
+        &__radio{
+            appearance: none;
+            -webkit-appearance: none;
+            @include width(10);
+            @include height(10);
+            background-color: $gray;
+            border-radius: 100%;
+            transition: background-color 0.35s ease-in-out;
+
+            &:checked{
+                background-color: $black;
+            }
+
+
+            &-layer{
+                @include paddingBottom(12);
+                @include paddingTop(12);
+            }
+        }
+    }
+}

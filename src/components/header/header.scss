@@ -1,0 +1,62 @@
+@import '../../styles/mixins';
+
+header{
+    @include paddingTop(50);
+    @include height(108);
+    font-family: Montserrat, sans-serif;
+    @include fontSize(20);
+
+    &.black{
+        background-color: $black;
+        color:$white;
+        z-index: -2;
+
+        *{
+            z-index: 10;
+        }
+
+        svg{
+            stroke: $white;
+        }
+    }
+
+    .content{
+        height: 100%;
+        position: relative;
+        align-items: center;
+        flex-direction: row;
+    }
+
+    .logo{
+        @include width(150);
+        @include height(50);
+        position: absolute;
+
+        left: 50%;
+
+        transform:translateX(-50%)
+    }
+
+    ul{
+        @include flexbox();
+        @include gap(35);
+    }
+
+    svg{
+        stroke: $black;
+    }
+
+    .icon{
+        @include height(30);
+        @include width(30);
+
+        > a{
+            @include flexbox();
+            align-items: center;
+            justify-content: center;
+
+            width: 100%;
+            height: 100%;
+        }
+    }
+}

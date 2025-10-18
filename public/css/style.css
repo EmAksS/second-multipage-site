@@ -1,0 +1,913 @@
+@charset "UTF-8";
+
+/* Reset and base styles  */
+
+* {
+  padding: 0px;
+  margin: 0px;
+  border: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Links */
+
+a,
+a:link,
+a:visited,
+a:active {
+  text-decoration: none;
+  color: inherit;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* Common */
+
+aside,
+nav,
+footer,
+header,
+section,
+main {
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+ul,
+ul li {
+  list-style: none;
+}
+
+img {
+  vertical-align: top;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+address {
+  font-style: normal;
+}
+
+/* Form */
+
+input,
+textarea,
+button,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background-color: transparent;
+}
+
+input::-ms-clear {
+  display: none;
+}
+
+button,
+input[type=submit] {
+  display: inline-block;
+  box-shadow: none;
+  background-color: transparent;
+  background: none;
+  cursor: pointer;
+}
+
+input:focus,
+input:active,
+button:focus,
+button:active {
+  outline: none;
+}
+
+button::-moz-focus-inner {
+  padding: 0;
+  border: 0;
+}
+
+label {
+  cursor: pointer;
+}
+
+legend {
+  display: block;
+}
+
+@font-face {
+  font-family: "TRY Grtsk";
+  src: url("../fonts/TRYGrtsk.ttf");
+}
+
+@font-face {
+  font-family: "TRY Grtsk Giga";
+  src: url("../fonts/TRYGrtsk-BoldTera.ttf");
+}
+
+@font-face {
+  font-family: Montserrat;
+  src: url("../fonts/Montserrat-VariableFont_wght.ttf");
+}
+
+@font-face {
+  font-family: Rubik;
+  src: url("../fonts/Rubik-VariableFont_wght.ttf");
+}
+
+:root {
+  --coefficient: 0.3333;
+  --device-width: 1920;
+  --mobile-coefficient: 1;
+  --design-width: 1920;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  height: 100%;
+}
+
+body {
+  background-color: #FFFFFF;
+  font-variant-numeric: lining-nums;
+  height: 100%;
+}
+
+main {
+  font-family: Montserrat, sans-serif;
+}
+
+section h2 {
+  font-size: clamp(50px * var(--coefficient), 50 * 100vw / var(--design-width) * var(--mobile-coefficient), 50px * var(--mobile-coefficient));
+  text-transform: uppercase;
+  font-weight: 700;
+  line-height: 120%;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+button {
+  text-transform: uppercase;
+}
+
+label,
+input,
+a {
+  cursor: pointer;
+}
+
+.content {
+  padding-left: clamp(140px * var(--coefficient), 140 * 100vw / var(--design-width) * var(--mobile-coefficient), 140px * var(--mobile-coefficient));
+  padding-right: clamp(140px * var(--coefficient), 140 * 100vw / var(--design-width) * var(--mobile-coefficient), 140px * var(--mobile-coefficient));
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-distance {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  justify-content: space-between;
+}
+
+img {
+  pointer-events: none;
+}
+
+.container {
+  max-width: var(--container-width);
+  width: 81.25vw;
+  margin: 0 auto;
+}
+
+body::-webkit-scrollbar {
+  width: 6px;
+  height: 200px;
+  /* ширина scrollbar */
+}
+
+body::-webkit-scrollbar-track {
+  background: #FFFFFF;
+  /* цвет дорожки */
+}
+
+body::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  /* закругления плашки */
+}
+
+:root {
+  --coefficient: 0.3333;
+  --device-width: 1920;
+  --mobile-coefficient: 1;
+  --design-width: 1920;
+}
+
+header {
+  padding-top: clamp(50px * var(--coefficient), 50 * 100vw / var(--design-width) * var(--mobile-coefficient), 50px * var(--mobile-coefficient));
+  height: clamp(108px * var(--coefficient), 108 * 100vw / var(--design-width) * var(--mobile-coefficient), 108px * var(--mobile-coefficient));
+  font-family: Montserrat, sans-serif;
+  font-size: clamp(20px * var(--coefficient), 20 * 100vw / var(--design-width) * var(--mobile-coefficient), 20px * var(--mobile-coefficient));
+}
+
+header.black {
+  background-color: #111111;
+  color: #FFFFFF;
+  z-index: -2;
+}
+
+header.black * {
+  z-index: 10;
+}
+
+header.black svg {
+  stroke: #FFFFFF;
+}
+
+header .content {
+  height: 100%;
+  position: relative;
+  align-items: center;
+  flex-direction: row;
+}
+
+header .logo {
+  width: clamp(150px * var(--coefficient), 150 * 100vw / var(--design-width) * var(--mobile-coefficient), 150px * var(--mobile-coefficient));
+  height: clamp(50px * var(--coefficient), 50 * 100vw / var(--design-width) * var(--mobile-coefficient), 50px * var(--mobile-coefficient));
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+header ul {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  gap: clamp(35px * var(--coefficient), 35 * 100vw / var(--design-width) * var(--mobile-coefficient), 35px * var(--mobile-coefficient));
+}
+
+header svg {
+  stroke: #111111;
+}
+
+header .icon {
+  height: clamp(30px * var(--coefficient), 30 * 100vw / var(--design-width) * var(--mobile-coefficient), 30px * var(--mobile-coefficient));
+  width: clamp(30px * var(--coefficient), 30 * 100vw / var(--design-width) * var(--mobile-coefficient), 30px * var(--mobile-coefficient));
+}
+
+header .icon > a {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.transparant,
+.white {
+  padding: clamp(10px * var(--coefficient), 10 * 100vw / var(--design-width) * var(--mobile-coefficient), 10px * var(--mobile-coefficient)) clamp(30px * var(--coefficient), 30 * 100vw / var(--design-width) * var(--mobile-coefficient), 30px * var(--mobile-coefficient)) clamp(10px * var(--coefficient), 10 * 100vw / var(--design-width) * var(--mobile-coefficient), 10px * var(--mobile-coefficient)) clamp(30px * var(--coefficient), 30 * 100vw / var(--design-width) * var(--mobile-coefficient), 30px * var(--mobile-coefficient));
+  border: clamp(1px * var(--coefficient), 1 * 100vw / var(--design-width) * var(--mobile-coefficient), 1px * var(--mobile-coefficient)) solid #111111;
+  width: fit-content;
+  font-family: Rubik, sans-serif;
+  transition: all 0.35s ease-in-out;
+}
+
+.transparant p,
+.white p {
+  width: fit-content;
+}
+
+.transparant:hover,
+.white:hover {
+  color: #FFFFFF;
+  background: #111111;
+}
+
+.transparant {
+  background: rgba(0, 0, 0, 0);
+  color: #111111;
+  font-size: clamp(26px * var(--coefficient), 26 * 100vw / var(--design-width) * var(--mobile-coefficient), 26px * var(--mobile-coefficient));
+}
+
+.white {
+  background: #FFFFFF;
+  color: #111111;
+  font-size: clamp(24px * var(--coefficient), 24 * 100vw / var(--design-width) * var(--mobile-coefficient), 24px * var(--mobile-coefficient));
+}
+
+.colored .transparant {
+  color: #FFFFFF;
+  border: clamp(1px * var(--coefficient), 1 * 100vw / var(--design-width) * var(--mobile-coefficient), 1px * var(--mobile-coefficient)) solid #FFFFFF;
+}
+
+.colored {
+  color: #FFFFFF;
+}
+
+.gray {
+  color: #939393;
+}
+
+.try {
+  text-transform: uppercase;
+  font-family: "TRY Grtsk Giga", sans-serif;
+  font-weight: 700;
+  font-size: clamp(15px * var(--coefficient), 15 * 100vw / var(--design-width) * var(--mobile-coefficient), 15px * var(--mobile-coefficient));
+}
+
+.preview:has(#img1_radio:checked) #img1,
+.preview:has(#img2_radio:checked) #img2,
+.preview:has(#img3_radio:checked) #img3,
+.preview:has(#img4_radio:checked) #img4,
+.preview:has(#img5_radio:checked) #img5 {
+  opacity: 1;
+}
+
+.preview:has(#img1_radio:checked) #img5_label,
+.preview:has(#img2_radio:checked) #img1_label,
+.preview:has(#img3_radio:checked) #img2_label,
+.preview:has(#img4_radio:checked) #img3_label,
+.preview:has(#img5_radio:checked) #img4_label {
+  background-image: url(../images/icons/left_arrow.svg);
+  background-size: cover;
+  width: clamp(40px * var(--coefficient), 40 * 100vw / var(--design-width) * var(--mobile-coefficient), 40px * var(--mobile-coefficient));
+  height: clamp(40px * var(--coefficient), 40 * 100vw / var(--design-width) * var(--mobile-coefficient), 40px * var(--mobile-coefficient));
+  position: absolute;
+  left: clamp(40px * var(--coefficient), 40 * 100vw / var(--design-width) * var(--mobile-coefficient), 40px * var(--mobile-coefficient));
+  top: 40%;
+}
+
+.preview:has(#img1_radio:checked) #img2_label,
+.preview:has(#img2_radio:checked) #img3_label,
+.preview:has(#img3_radio:checked) #img4_label,
+.preview:has(#img4_radio:checked) #img5_label,
+.preview:has(#img5_radio:checked) #img1_label {
+  background-image: url(../images/icons/right_arrow.svg);
+  background-size: cover;
+  width: clamp(40px * var(--coefficient), 40 * 100vw / var(--design-width) * var(--mobile-coefficient), 40px * var(--mobile-coefficient));
+  height: clamp(40px * var(--coefficient), 40 * 100vw / var(--design-width) * var(--mobile-coefficient), 40px * var(--mobile-coefficient));
+  position: absolute;
+  right: clamp(40px * var(--coefficient), 40 * 100vw / var(--design-width) * var(--mobile-coefficient), 40px * var(--mobile-coefficient));
+  top: 40%;
+}
+
+.preview {
+  height: clamp(802px * var(--coefficient), 802 * 100vw / var(--design-width) * var(--mobile-coefficient), 802px * var(--mobile-coefficient));
+  background-color: #111111;
+  position: relative;
+}
+
+.preview .content {
+  height: 100%;
+  padding-bottom: clamp(60px * var(--coefficient), 60 * 100vw / var(--design-width) * var(--mobile-coefficient), 60px * var(--mobile-coefficient));
+}
+
+.preview .content > * {
+  z-index: 1;
+}
+
+.preview .content__wrap {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  position: relative;
+}
+
+.preview .content__main {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(50px * var(--coefficient), 50 * 100vw / var(--design-width) * var(--mobile-coefficient), 50px * var(--mobile-coefficient));
+}
+
+.preview .content__naming {
+  font-family: Rubik, sans-serif;
+  font-size: clamp(32px * var(--coefficient), 32 * 100vw / var(--design-width) * var(--mobile-coefficient), 32px * var(--mobile-coefficient));
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px * var(--coefficient), 14 * 100vw / var(--design-width) * var(--mobile-coefficient), 14px * var(--mobile-coefficient));
+}
+
+.preview .content__naming h1 {
+  font-size: clamp(64px * var(--coefficient), 64 * 100vw / var(--design-width) * var(--mobile-coefficient), 64px * var(--mobile-coefficient));
+  font-weight: 500;
+}
+
+.preview .content .radio-layer {
+  align-self: center;
+  position: absolute;
+  bottom: 0;
+}
+
+.preview .content .img_radio {
+  outline: none;
+}
+
+.preview .radio-layer .img_radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: clamp(8px * var(--coefficient), 8 * 100vw / var(--design-width) * var(--mobile-coefficient), 8px * var(--mobile-coefficient));
+  height: clamp(8px * var(--coefficient), 8 * 100vw / var(--design-width) * var(--mobile-coefficient), 8px * var(--mobile-coefficient));
+  background-color: #939393;
+  border-radius: clamp(30px * var(--coefficient), 30 * 100vw / var(--design-width) * var(--mobile-coefficient), 30px * var(--mobile-coefficient));
+  transition: all 0.25s ease-in-out;
+}
+
+.preview .radio-layer .img_radio:checked {
+  width: clamp(80px * var(--coefficient), 80 * 100vw / var(--design-width) * var(--mobile-coefficient), 80px * var(--mobile-coefficient));
+  background-color: #FFFFFF;
+}
+
+.preview__backgrounds > li {
+  opacity: 0;
+  width: 100%;
+  height: clamp(910px * var(--coefficient), 910 * 100vw / var(--design-width) * var(--mobile-coefficient), 910px * var(--mobile-coefficient));
+  position: absolute;
+  bottom: 0;
+  transition: all 0.35s ease-in-out;
+}
+
+.preview__backgrounds > li > img {
+  filter: brightness(60%);
+  margin-bottom: 15%;
+}
+
+.img_container {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.img_container > img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.split {
+  height: clamp(990px * var(--coefficient), 990 * 100vw / var(--design-width) * var(--mobile-coefficient), 990px * var(--mobile-coefficient));
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  width: 100%;
+}
+
+.split h2 {
+  font-size: clamp(60px * var(--coefficient), 60 * 100vw / var(--design-width) * var(--mobile-coefficient), 60px * var(--mobile-coefficient));
+}
+
+.split__object {
+  width: 50%;
+  background-size: cover;
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  align-items: flex-end;
+}
+
+.split__object#shoes {
+  background-image: url("../images/backgrounds/SH.jpg");
+}
+
+.split__object#clothes {
+  background-image: url("../images/backgrounds/CL.jpg");
+}
+
+.split__object .content {
+  padding-bottom: clamp(110px * var(--coefficient), 110 * 100vw / var(--design-width) * var(--mobile-coefficient), 110px * var(--mobile-coefficient));
+}
+
+.comming .content {
+  padding-top: clamp(150px * var(--coefficient), 150 * 100vw / var(--design-width) * var(--mobile-coefficient), 150px * var(--mobile-coefficient));
+  padding-bottom: clamp(150px * var(--coefficient), 150 * 100vw / var(--design-width) * var(--mobile-coefficient), 150px * var(--mobile-coefficient));
+}
+
+.loyality {
+  background-image: url(../images/backgrounds/loyality.jpg);
+  background-size: cover;
+}
+
+.loyality .content {
+  padding-top: clamp(95px * var(--coefficient), 95 * 100vw / var(--design-width) * var(--mobile-coefficient), 95px * var(--mobile-coefficient));
+  padding-bottom: clamp(95px * var(--coefficient), 95 * 100vw / var(--design-width) * var(--mobile-coefficient), 95px * var(--mobile-coefficient));
+  gap: clamp(80px * var(--coefficient), 80 * 100vw / var(--design-width) * var(--mobile-coefficient), 80px * var(--mobile-coefficient));
+}
+
+.loyality .content__naming {
+  width: clamp(945px * var(--coefficient), 945 * 100vw / var(--design-width) * var(--mobile-coefficient), 945px * var(--mobile-coefficient));
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  gap: clamp(34px * var(--coefficient), 34 * 100vw / var(--design-width) * var(--mobile-coefficient), 34px * var(--mobile-coefficient));
+  flex-direction: column;
+}
+
+.loyality .content__naming p {
+  font-size: clamp(24px * var(--coefficient), 24 * 100vw / var(--design-width) * var(--mobile-coefficient), 24px * var(--mobile-coefficient));
+  width: 50%;
+}
+
+.order .content {
+  padding-top: clamp(205px * var(--coefficient), 205 * 100vw / var(--design-width) * var(--mobile-coefficient), 205px * var(--mobile-coefficient));
+  padding-bottom: clamp(205px * var(--coefficient), 205 * 100vw / var(--design-width) * var(--mobile-coefficient), 205px * var(--mobile-coefficient));
+  flex-direction: row;
+  padding-left: 0;
+  align-items: center;
+}
+
+.order .content img {
+  height: clamp(990px * var(--coefficient), 990 * 100vw / var(--design-width) * var(--mobile-coefficient), 990px * var(--mobile-coefficient));
+  width: clamp(850px * var(--coefficient), 850 * 100vw / var(--design-width) * var(--mobile-coefficient), 850px * var(--mobile-coefficient));
+  right: clamp(140px * var(--coefficient), 140 * 100vw / var(--design-width) * var(--mobile-coefficient), 140px * var(--mobile-coefficient));
+}
+
+.order .content__right {
+  width: clamp(835px * var(--coefficient), 835 * 100vw / var(--design-width) * var(--mobile-coefficient), 835px * var(--mobile-coefficient));
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  gap: clamp(48px * var(--coefficient), 48 * 100vw / var(--design-width) * var(--mobile-coefficient), 48px * var(--mobile-coefficient));
+  flex-direction: column;
+}
+
+.order .content__naming {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(34px * var(--coefficient), 34 * 100vw / var(--design-width) * var(--mobile-coefficient), 34px * var(--mobile-coefficient));
+}
+
+.order .content__naming p {
+  font-size: clamp(26px * var(--coefficient), 26 * 100vw / var(--design-width) * var(--mobile-coefficient), 26px * var(--mobile-coefficient));
+}
+
+.season__naming {
+  background-image: url(../images/backgrounds/season_naming.jpg);
+  background-size: cover;
+  height: clamp(590px * var(--coefficient), 590 * 100vw / var(--design-width) * var(--mobile-coefficient), 590px * var(--mobile-coefficient));
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  align-items: flex-end;
+}
+
+.season__naming .content {
+  padding-top: clamp(60px * var(--coefficient), 60 * 100vw / var(--design-width) * var(--mobile-coefficient), 60px * var(--mobile-coefficient));
+  padding-bottom: clamp(60px * var(--coefficient), 60 * 100vw / var(--design-width) * var(--mobile-coefficient), 60px * var(--mobile-coefficient));
+}
+
+.contacts .content {
+  padding-top: clamp(200px * var(--coefficient), 200 * 100vw / var(--design-width) * var(--mobile-coefficient), 200px * var(--mobile-coefficient));
+  padding-bottom: clamp(200px * var(--coefficient), 200 * 100vw / var(--design-width) * var(--mobile-coefficient), 200px * var(--mobile-coefficient));
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.contacts__info {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px * var(--coefficient), 40 * 100vw / var(--design-width) * var(--mobile-coefficient), 40px * var(--mobile-coefficient));
+}
+
+.contacts__info h2 {
+  text-transform: none;
+}
+
+.contacts__info__data {
+  padding-top: clamp(18px * var(--coefficient), 18 * 100vw / var(--design-width) * var(--mobile-coefficient), 18px * var(--mobile-coefficient));
+  padding-bottom: clamp(18px * var(--coefficient), 18 * 100vw / var(--design-width) * var(--mobile-coefficient), 18px * var(--mobile-coefficient));
+  height: clamp(180px * var(--coefficient), 180 * 100vw / var(--design-width) * var(--mobile-coefficient), 180px * var(--mobile-coefficient));
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  gap: clamp(30px * var(--coefficient), 30 * 100vw / var(--design-width) * var(--mobile-coefficient), 30px * var(--mobile-coefficient));
+  flex-direction: column;
+  font-family: Rubik, sans-serif;
+  font-size: clamp(24px * var(--coefficient), 24 * 100vw / var(--design-width) * var(--mobile-coefficient), 24px * var(--mobile-coefficient));
+}
+
+.contacts__info__data a {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  gap: clamp(14px * var(--coefficient), 14 * 100vw / var(--design-width) * var(--mobile-coefficient), 14px * var(--mobile-coefficient));
+}
+
+.contacts__info__data__icon {
+  width: clamp(30px * var(--coefficient), 30 * 100vw / var(--design-width) * var(--mobile-coefficient), 30px * var(--mobile-coefficient));
+  height: clamp(30px * var(--coefficient), 30 * 100vw / var(--design-width) * var(--mobile-coefficient), 30px * var(--mobile-coefficient));
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contacts__map {
+  width: clamp(1076px * var(--coefficient), 1076 * 100vw / var(--design-width) * var(--mobile-coefficient), 1076px * var(--mobile-coefficient));
+  height: clamp(508px * var(--coefficient), 508 * 100vw / var(--design-width) * var(--mobile-coefficient), 508px * var(--mobile-coefficient));
+}
+
+footer {
+  border-top: clamp(1px * var(--coefficient), 1 * 100vw / var(--design-width) * var(--mobile-coefficient), 1px * var(--mobile-coefficient)) solid rgba(0, 0, 0, 0.5);
+  font-family: Montserrat, sans-serif;
+  font-size: clamp(24px * var(--coefficient), 24 * 100vw / var(--design-width) * var(--mobile-coefficient), 24px * var(--mobile-coefficient));
+}
+
+footer .content {
+  padding-top: clamp(36px * var(--coefficient), 36 * 100vw / var(--design-width) * var(--mobile-coefficient), 36px * var(--mobile-coefficient));
+  padding-bottom: clamp(36px * var(--coefficient), 36 * 100vw / var(--design-width) * var(--mobile-coefficient), 36px * var(--mobile-coefficient));
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+footer .content > * {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+}
+
+footer .links {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px * var(--coefficient), 40 * 100vw / var(--design-width) * var(--mobile-coefficient), 40px * var(--mobile-coefficient));
+  width: clamp(182px * var(--coefficient), 182 * 100vw / var(--design-width) * var(--mobile-coefficient), 182px * var(--mobile-coefficient));
+}
+
+footer .links img {
+  width: clamp(148px * var(--coefficient), 148 * 100vw / var(--design-width) * var(--mobile-coefficient), 148px * var(--mobile-coefficient));
+  height: clamp(50px * var(--coefficient), 50 * 100vw / var(--design-width) * var(--mobile-coefficient), 50px * var(--mobile-coefficient));
+}
+
+footer .links__info {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  gap: clamp(36px * var(--coefficient), 36 * 100vw / var(--design-width) * var(--mobile-coefficient), 36px * var(--mobile-coefficient));
+  flex-direction: column;
+}
+
+footer .links__info__messengers {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  gap: clamp(18px * var(--coefficient), 18 * 100vw / var(--design-width) * var(--mobile-coefficient), 18px * var(--mobile-coefficient));
+}
+
+footer .navigation {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px * var(--coefficient), 36 * 100vw / var(--design-width) * var(--mobile-coefficient), 36px * var(--mobile-coefficient));
+}
+
+footer .navigation ul {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px * var(--coefficient), 18 * 100vw / var(--design-width) * var(--mobile-coefficient), 18px * var(--mobile-coefficient));
+}
+
+footer .navigation h2 {
+  font-size: clamp(32px * var(--coefficient), 32 * 100vw / var(--design-width) * var(--mobile-coefficient), 32px * var(--mobile-coefficient));
+  font-weight: 500;
+}
+
+footer .policy {
+  align-self: center;
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px * var(--coefficient), 18 * 100vw / var(--design-width) * var(--mobile-coefficient), 18px * var(--mobile-coefficient));
+  font-size: clamp(16px * var(--coefficient), 16 * 100vw / var(--design-width) * var(--mobile-coefficient), 16px * var(--mobile-coefficient));
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+footer .contact {
+  align-self: center;
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px * var(--coefficient), 18 * 100vw / var(--design-width) * var(--mobile-coefficient), 18px * var(--mobile-coefficient));
+}
+
+.product {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  padding-top: clamp(60px * var(--coefficient), 60 * 100vw / var(--design-width) * var(--mobile-coefficient), 60px * var(--mobile-coefficient));
+  padding-bottom: clamp(60px * var(--coefficient), 60 * 100vw / var(--design-width) * var(--mobile-coefficient), 60px * var(--mobile-coefficient));
+  justify-content: space-between;
+}
+
+.product + button {
+  align-self: center;
+}
+
+.product__card article {
+  position: relative;
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(380px * var(--coefficient), 380 * 100vw / var(--design-width) * var(--mobile-coefficient), 380px * var(--mobile-coefficient));
+  height: clamp(480px * var(--coefficient), 480 * 100vw / var(--design-width) * var(--mobile-coefficient), 480px * var(--mobile-coefficient));
+  line-height: 120%;
+}
+
+.product__card h3 {
+  font-size: clamp(25px * var(--coefficient), 25 * 100vw / var(--design-width) * var(--mobile-coefficient), 25px * var(--mobile-coefficient));
+  font-weight: 500;
+}
+
+.product__card__personal {
+  height: clamp(67px * var(--coefficient), 67 * 100vw / var(--design-width) * var(--mobile-coefficient), 67px * var(--mobile-coefficient));
+  width: 100%;
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.product__card__personal > * {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  width: clamp(60px * var(--coefficient), 60 * 100vw / var(--design-width) * var(--mobile-coefficient), 60px * var(--mobile-coefficient));
+  height: clamp(60px * var(--coefficient), 60 * 100vw / var(--design-width) * var(--mobile-coefficient), 60px * var(--mobile-coefficient));
+  align-items: center;
+  justify-content: center;
+}
+
+.product__card__personal svg {
+  height: clamp(29px * var(--coefficient), 29 * 100vw / var(--design-width) * var(--mobile-coefficient), 29px * var(--mobile-coefficient));
+  width: clamp(29px * var(--coefficient), 29 * 100vw / var(--design-width) * var(--mobile-coefficient), 29px * var(--mobile-coefficient));
+  stroke: #111111;
+}
+
+.product__card__images {
+  height: clamp(239px * var(--coefficient), 239 * 100vw / var(--design-width) * var(--mobile-coefficient), 239px * var(--mobile-coefficient));
+  width: 100%;
+}
+
+.product__card__naming {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  gap: clamp(8px * var(--coefficient), 8 * 100vw / var(--design-width) * var(--mobile-coefficient), 8px * var(--mobile-coefficient));
+  flex-direction: column;
+  align-items: center;
+}
+
+.product__card__naming p {
+  font-size: clamp(20px * var(--coefficient), 20 * 100vw / var(--design-width) * var(--mobile-coefficient), 20px * var(--mobile-coefficient));
+}
+
+.product__card__price {
+  margin-top: clamp(30px * var(--coefficient), 30 * 100vw / var(--design-width) * var(--mobile-coefficient), 30px * var(--mobile-coefficient));
+  font-size: clamp(24px * var(--coefficient), 24 * 100vw / var(--design-width) * var(--mobile-coefficient), 24px * var(--mobile-coefficient));
+  font-weight: 500;
+}
+
+.product__card__radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: clamp(10px * var(--coefficient), 10 * 100vw / var(--design-width) * var(--mobile-coefficient), 10px * var(--mobile-coefficient));
+  height: clamp(10px * var(--coefficient), 10 * 100vw / var(--design-width) * var(--mobile-coefficient), 10px * var(--mobile-coefficient));
+  background-color: #939393;
+  border-radius: 100%;
+  transition: background-color 0.35s ease-in-out;
+}
+
+.product__card__radio:checked {
+  background-color: #111111;
+}
+
+.product__card__radio-layer {
+  padding-bottom: clamp(12px * var(--coefficient), 12 * 100vw / var(--design-width) * var(--mobile-coefficient), 12px * var(--mobile-coefficient));
+  padding-top: clamp(12px * var(--coefficient), 12 * 100vw / var(--design-width) * var(--mobile-coefficient), 12px * var(--mobile-coefficient));
+}
+
+@media only screen and (max-width: 640px) {
+  :root {
+    --coefficient: 0.8205;
+    --device-width: 640;
+    --mobile-coefficient: 1.641;
+    --design-width: 640;
+  }
+
+  :root {
+    --coefficient: 0.8205;
+    --device-width: 640;
+    --mobile-coefficient: 1.641;
+    --design-width: 640;
+  }
+}

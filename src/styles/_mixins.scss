@@ -277,3 +277,10 @@
 @mixin rowGap($val) {
   row-gap: adaptive($val);
 }
+
+//======Персональные=====
+
+@mixin flexDistance(){
+  @include flexbox();
+  justify-content: space-between;
+}
