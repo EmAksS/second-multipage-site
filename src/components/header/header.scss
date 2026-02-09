@@ -1,23 +1,34 @@
 @import '../../styles/mixins';
 
 header{
-    @include paddingTop(50);
+    @include paddingTop(11);
+    @include paddingBottom(11);
     @include height(108);
     font-family: Montserrat, sans-serif;
     @include fontSize(20);
+    border-bottom: adaptive(1) solid $black;
 
     &.black{
         background-color: $black;
         color:$white;
         z-index: -2;
+        @include paddingTop(50);
+        padding-bottom: 0;
+        border: none;
 
         *{
             z-index: 10;
         }
 
-        svg{
+        path{
             stroke: $white;
         }
+    }
+
+    nav{
+        @include flexbox();
+        align-items: center;
+        justify-content: center;
     }
 
     .content{
@@ -25,6 +36,16 @@ header{
         position: relative;
         align-items: center;
         flex-direction: row;
+    }
+
+    .panel{
+        @include flexbox();
+        @include gap(35);
+
+        &__logo{
+            @include width(150);
+            @include height(50);
+        }
     }
 
     .logo{
@@ -42,7 +63,7 @@ header{
         @include gap(35);
     }
 
-    svg{
+    path{
         stroke: $black;
     }
 

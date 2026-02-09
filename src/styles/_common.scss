@@ -19,10 +19,17 @@ main {
 }
 
 section {
-    h2{
+
+    @include fontSize(24);
+
+    h1, h2{
+        font-family: 'TRY Grtsk TeraBold', sans-serif;
         @include fontSize(50);
         text-transform: uppercase;
         font-weight: 700;
+    }
+
+    h2{
         line-height: 120%;
     }
 }
@@ -40,6 +47,10 @@ button{
 
 label, input, a{
     cursor: pointer;
+}
+
+textarea{
+    resize: none;
 }
 
 .content{

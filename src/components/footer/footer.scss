@@ -1,0 +1,76 @@
+footer{
+    border-top: adaptive(1) solid rgba(0,0,0,0.5);
+    font-family: Montserrat, sans-serif;
+    @include fontSize(24);
+
+
+    .content{
+        @include paddingTop(36);
+        @include paddingBottom(36);
+        flex-direction: row;
+        justify-content: space-between;
+
+        >*{
+            @include flexbox();
+            flex-direction: column;
+        }
+    }
+
+    .links{
+        @include flexbox();
+        flex-direction: column;
+        @include gap(40);
+        @include width(182);
+
+        img{
+            @include width(148);
+            @include height(50);
+        }
+
+        &__info{
+            @include flexbox();
+            @include gap(36);
+            flex-direction: column;
+
+            &__messengers{
+                @include flexbox();
+                @include gap(18);
+            }
+        }
+    }
+
+    .navigation{
+        @include flexbox();
+        flex-direction: column;
+        @include gap(36);
+
+        ul{
+            @include flexbox();
+            flex-direction: column;
+            @include gap(18);
+        }
+
+        h2{
+            @include fontSize(32);
+            font-weight: 500;
+        }
+    }
+
+    .policy{
+        align-self: center;
+        @include flexbox();
+        flex-direction: column;
+        @include gap(18);
+
+        @include fontSize(16);
+        font-weight: 500;
+        color: rgba(0,0,0,0.6);
+    }
+
+    .contact{
+        align-self: center;
+        @include flexbox();
+        flex-direction: column;
+        @include gap(18);
+    }
+}

@@ -1,0 +1,50 @@
+.contacts{
+    .content{
+        @include paddingTop(200);
+        @include paddingBottom(200);
+        flex-direction: row;
+
+        justify-content: space-between;
+    }
+
+    &__info{
+        @include flexbox();
+        flex-direction: column;
+        @include gap(40);
+
+        h2{
+            text-transform: none;
+        }
+
+        &__data{
+            @include paddingTop(18);
+            @include paddingBottom(18);
+            @include height(180);
+            @include flexbox();
+            @include gap(30);
+            flex-direction: column;
+
+            font-family: Rubik, sans-serif;
+            @include fontSize(24);
+
+            a{
+                @include flexbox();
+                @include gap(14);
+            }
+
+            &__icon{
+                @include width(30);
+                @include height(30);
+                @include flexbox();
+                align-items: center;
+                justify-content: center;
+            }
+
+        }
+    }
+
+    &__map{
+        @include width(1076);
+        @include height(508);
+    }
+}
